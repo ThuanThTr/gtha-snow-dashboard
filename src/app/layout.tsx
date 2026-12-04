@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import FeedbackFooter from "@/components/FeedbackFooter";
 
 // Design DNA type pair (Source Institutional, FP49): serif headings, sans body and figures.
 const sourceSerif = Source_Serif_4({
@@ -21,6 +22,7 @@ const DESCRIPTION =
   "Compare winter road maintenance spending, snowfall and service levels across 26 GTHA municipalities, 2015 to 2026, from public financial data.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://winter-maintenance-dashboard.vercel.app"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     locale: "en_CA",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -52,12 +54,14 @@ const structuredData = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-CA" className={`${sourceSerif.variable} ${sourceSans.variable}`}>
-      <body className="font-sans antialiased">
+      {/* Browser extensions (e.g. Grammarly) add attributes to <body> before hydration; ignore those mismatches. */}
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <FeedbackFooter />
       </body>
     </html>
   );
